@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyAI</title>
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#0f172a;
+    color:white;
+}
+
+header{
+    padding:20px;
+    text-align:center;
+    background:#111827;
+    border-bottom:1px solid #334155;
+}
+
+header h1{
+    color:#38bdf8;
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+    padding:20px;
+}
+
+.card{
+    background:#1e293b;
+    padding:20px;
+    border-radius:15px;
+    margin-bottom:20px;
+}
+
+textarea{
+    width:100%;
+    height:120px;
+    padding:10px;
+    border:none;
+    border-radius:10px;
+    background:#334155;
+    color:white;
+    resize:none;
+}
+
+button{
+    margin-top:10px;
+    padding:12px 20px;
+    border:none;
+    border-radius:10px;
+    background:#38bdf8;
+    color:black;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button:hover{
+    opacity:.9;
+}
+
+#response{
+    margin-top:15px;
+    padding:15px;
+    background:#334155;
+    border-radius:10px;
+}
+
+.todo-input{
+    width:100%;
+    padding:10px;
+    border:none;
+    border-radius:10px;
+    background:#334155;
+    color:white;
+}
+
+li{
+    margin-top:10px;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>StudyAI</h1>
+    <p>Your AI Work & Homework Assistant</p>
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <h2>AI Assistant</h2>
+        <br>
+        <textarea id="question" placeholder="Ask a question..."></textarea>
+        <button onclick="answerQuestion()">Ask AI</button>
+
+        <div id="response">
+            AI responses will appear here.
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Assignment Tracker</h2>
+        <br>
+        <input class="todo-input" id="taskInput" placeholder="Add assignment...">
+        <button onclick="addTask()">Add</button>
+        <ul id="taskList"></ul>
+    </div>
+
+</div>
+
+<script>
+function answerQuestion(){
+    let question = document.getElementById("question").value;
+
+    let response =
+        "This is a demo AI website. To get real AI responses, connect an AI API such as OpenAI.";
+
+    if(question.length > 0){
+        document.getElementById("response").innerHTML =
+            "<strong>You:</strong> " + question +
+            "<br><br><strong>AI:</strong> " + response;
+    }
+}
+
+function addTask(){
+    let task = document.getElementById("taskInput").value;
+
+    if(task.trim() !== ""){
+        let li = document.createElement("li");
+        li.textContent = task;
+        document.getElementById("taskList").appendChild(li);
+        document.getElementById("taskInput").value = "";
+    }
+}
+</script>
+
+</body>
+</html>
